@@ -48,17 +48,11 @@ public class TrainingSessionServiceImpl implements TrainingSessionService {
         TrainingLevel requiredLevel = request.getRequiredLevel();
         int capacity = request.getCapacity();
 
-        boolean trainerAlreadyBusy = sessionRepository.findAll().stream()
-                .anyMatch(session ->
-                        session.getStatus() == SessionStatus.PLANNED
-                                && session.getTrainer() != null
-                                && session.getStartsAt() != null
-                                && session.getEndsAt() != null
-                                && session.getTrainer().getId()
-                                .equals(trainer.getId())
-                                && startsAt.isBefore(session.getEndsAt())
-                                && session.getStartsAt().isBefore(endsAt)
-                );
+        boolean trainerAlreadyBusy = isTrainerBusy(
+                trainer,
+                startsAt,
+                endsAt
+        );
 
         if (trainerAlreadyBusy) {
             throw new ValidationException(
@@ -199,5 +193,22 @@ public class TrainingSessionServiceImpl implements TrainingSessionService {
                     "Количество мест должно быть больше нуля"
             );
         }
+    }
+    private boolean isTrainerBusy(
+            Trainer trainer,
+            LocalDateTime startsAt,
+            LocalDateTime endsAt
+    ) {
+        return sessionRepository.findAll().stream()
+                .anyMatch(session ->
+                        session.getStatus() == SessionStatus.PLANNED
+                                && session.getTrainer() != null
+                                && session.getStartsAt() != null
+                                && session.getEndsAt() != null
+                                && session.getTrainer().getId()
+                                .equals(trainer.getId())
+                                && startsAt.isBefore(session.getEndsAt())
+                                && session.getStartsAt().isBefore(endsAt)
+                );
     }
 }

@@ -252,7 +252,7 @@ public class EnrollmentServiceImpl implements EnrollmentService {
             TrainingLevel visitorLevel,
             TrainingLevel requiredLevel
     ) {
-        return getLevelRank(visitorLevel) >= getLevelRank(requiredLevel);
+        return visitorLevel.getRank() >= requiredLevel.getRank();
     }
 
     private void ensureSessionHasEnded(Enrollment enrollment) {
@@ -266,18 +266,4 @@ public class EnrollmentServiceImpl implements EnrollmentService {
         }
     }
 
-    private int getLevelRank(TrainingLevel level) {
-        switch (level) {
-            case BEGINNER:
-                return 1;
-            case INTERMEDIATE:
-                return 2;
-            case ADVANCED:
-                return 3;
-            default:
-                throw new ValidationException(
-                        "Неизвестный уровень подготовки"
-                );
-        }
-    }
 }
