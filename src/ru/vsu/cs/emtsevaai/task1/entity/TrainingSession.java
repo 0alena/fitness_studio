@@ -4,8 +4,10 @@ import ru.vsu.cs.emtsevaai.task1.entity.enums.SessionStatus;
 import ru.vsu.cs.emtsevaai.task1.entity.enums.TrainingLevel;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class TrainingSession extends AbstractEntity {
+
     private Trainer trainer;
     private WorkoutType workoutType;
     private LocalDateTime startsAt;
@@ -29,6 +31,26 @@ public class TrainingSession extends AbstractEntity {
         this.requiredLevel = requiredLevel;
         this.capacity = capacity;
         this.status = SessionStatus.PLANNED;
+    }
+
+    public TrainingSession(
+            UUID id,
+            Trainer trainer,
+            WorkoutType workoutType,
+            LocalDateTime startsAt,
+            LocalDateTime endsAt,
+            TrainingLevel requiredLevel,
+            int capacity,
+            SessionStatus status
+    ) {
+        super(id);
+        this.trainer = trainer;
+        this.workoutType = workoutType;
+        this.startsAt = startsAt;
+        this.endsAt = endsAt;
+        this.requiredLevel = requiredLevel;
+        this.capacity = capacity;
+        this.status = status;
     }
 
     public Trainer getTrainer() {
