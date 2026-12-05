@@ -1,24 +1,55 @@
 package ru.vsu.cs.emtsevaai.task1.factory;
 
-import ru.vsu.cs.emtsevaai.task1.repository.impl.InMemoryEnrollmentRepository;
-import ru.vsu.cs.emtsevaai.task1.repository.impl.InMemoryTrainerRepository;
-import ru.vsu.cs.emtsevaai.task1.repository.impl.InMemoryTrainingSessionRepository;
-import ru.vsu.cs.emtsevaai.task1.repository.impl.InMemoryVisitorRepository;
-import ru.vsu.cs.emtsevaai.task1.repository.impl.InMemoryWorkoutTypeRepository;
+import ru.vsu.cs.emtsevaai.task1.entity.Enrollment;
+import ru.vsu.cs.emtsevaai.task1.entity.Trainer;
+import ru.vsu.cs.emtsevaai.task1.entity.TrainingSession;
+import ru.vsu.cs.emtsevaai.task1.entity.Visitor;
+import ru.vsu.cs.emtsevaai.task1.entity.WorkoutType;
+import ru.vsu.cs.emtsevaai.task1.repository.AbstractRepository;
+import ru.vsu.cs.emtsevaai.task1.repository.jdbc.JdbcEnrollmentRepository;
+import ru.vsu.cs.emtsevaai.task1.repository.jdbc.JdbcTrainerRepository;
+import ru.vsu.cs.emtsevaai.task1.repository.jdbc.JdbcTrainingSessionRepository;
+import ru.vsu.cs.emtsevaai.task1.repository.jdbc.JdbcVisitorRepository;
+import ru.vsu.cs.emtsevaai.task1.repository.jdbc.JdbcWorkoutTypeRepository;
+
+import javax.sql.DataSource;
 
 final class FitnessStudioRepositories {
 
-    final InMemoryVisitorRepository visitorRepository;
-    final InMemoryTrainingSessionRepository sessionRepository;
-    final InMemoryEnrollmentRepository enrollmentRepository;
-    final InMemoryTrainerRepository trainerRepository;
-    final InMemoryWorkoutTypeRepository workoutTypeRepository;
+    final AbstractRepository<Visitor> visitorRepository;
+    final AbstractRepository<TrainingSession> sessionRepository;
+    final AbstractRepository<Enrollment> enrollmentRepository;
+    final AbstractRepository<Trainer> trainerRepository;
+    final AbstractRepository<WorkoutType> workoutTypeRepository;
 
-    FitnessStudioRepositories() {
-        visitorRepository = new InMemoryVisitorRepository();
-        sessionRepository = new InMemoryTrainingSessionRepository();
-        enrollmentRepository = new InMemoryEnrollmentRepository();
-        trainerRepository = new InMemoryTrainerRepository();
-        workoutTypeRepository = new InMemoryWorkoutTypeRepository();
+    FitnessStudioRepositories(DataSource dataSource) {
+        JdbcTrainerRepository jdbcTrainerRepository =
+                new JdbcTrainerRepository(dataSource);
+
+        JdbcVisitorRepository jdbcVisitorRepository =
+                new JdbcVisitorRepository(dataSource);
+
+        JdbcWorkoutTypeRepository jdbcWorkoutTypeRepository =
+                new JdbcWorkoutTypeRepository(dataSource);
+
+        JdbcTrainingSessionRepository jdbcTrainingSessionRepository =
+                new JdbcTrainingSessionRepository(
+                        dataSource,
+                        jdbcTrainerRepository,
+                        jdbcWorkoutTypeRepository
+                );
+
+        JdbcEnrollmentRepository jdbcEnrollmentRepository =
+                new JdbcEnrollmentRepository(
+                        dataSource,
+                        jdbcVisitorRepository,
+                        jdbcTrainingSessionRepository
+                );
+
+        trainerRepository = jdbcTrainerRepository;
+        visitorRepository = jdbcVisitorRepository;
+        workoutTypeRepository = jdbcWorkoutTypeRepository;
+        sessionRepository = jdbcTrainingSessionRepository;
+        enrollmentRepository = jdbcEnrollmentRepository;
     }
 }

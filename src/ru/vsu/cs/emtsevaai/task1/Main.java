@@ -13,6 +13,6 @@ public class Main {
 
         DatabaseMigration.migrate(dataSource);
 
-        FitnessStudioFactory.createConsoleUI().start();
+        FitnessStudioFactory.createConsoleUI(dataSource).start();
     }
 }
