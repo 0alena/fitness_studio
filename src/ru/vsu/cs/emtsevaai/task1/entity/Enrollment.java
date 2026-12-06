@@ -2,7 +2,10 @@ package ru.vsu.cs.emtsevaai.task1.entity;
 
 import ru.vsu.cs.emtsevaai.task1.entity.enums.EnrollmentStatus;
 
+import java.util.UUID;
+
 public class Enrollment extends AbstractEntity {
+
     private Visitor visitor;
     private TrainingSession session;
     private EnrollmentStatus status;
@@ -11,6 +14,18 @@ public class Enrollment extends AbstractEntity {
         this.visitor = visitor;
         this.session = session;
         this.status = EnrollmentStatus.BOOKED;
+    }
+
+    public Enrollment(
+            UUID id,
+            Visitor visitor,
+            TrainingSession session,
+            EnrollmentStatus status
+    ) {
+        super(id);
+        this.visitor = visitor;
+        this.session = session;
+        this.status = status;
     }
 
     public Visitor getVisitor() {
