@@ -2,7 +2,7 @@ package ru.vsu.cs.emtsevaai.task1.factory;
 
 import ru.vsu.cs.emtsevaai.task1.entity.Enrollment;
 import ru.vsu.cs.emtsevaai.task1.entity.Trainer;
-import ru.vsu.cs.emtsevaai.task1.entity.TrainingSession;
+import ru.vsu.cs.emtsevaai.task1.repository.TrainingSessionRepository;
 import ru.vsu.cs.emtsevaai.task1.entity.Visitor;
 import ru.vsu.cs.emtsevaai.task1.entity.WorkoutType;
 import ru.vsu.cs.emtsevaai.task1.repository.AbstractRepository;
@@ -17,7 +17,7 @@ import javax.sql.DataSource;
 final class FitnessStudioRepositories {
 
     final AbstractRepository<Visitor> visitorRepository;
-    final AbstractRepository<TrainingSession> sessionRepository;
+    final TrainingSessionRepository sessionRepository;
     final AbstractRepository<Enrollment> enrollmentRepository;
     final AbstractRepository<Trainer> trainerRepository;
     final AbstractRepository<WorkoutType> workoutTypeRepository;

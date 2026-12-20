@@ -11,6 +11,7 @@ import ru.vsu.cs.emtsevaai.task1.ex.ValidationException;
 import ru.vsu.cs.emtsevaai.task1.repository.AbstractRepository;
 import ru.vsu.cs.emtsevaai.task1.service.TrainingSessionService;
 import ru.vsu.cs.emtsevaai.task1.service.dto.CreateTrainingSessionRequest;
+import ru.vsu.cs.emtsevaai.task1.repository.TrainingSessionRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -18,11 +19,11 @@ import java.util.UUID;
 
 public class TrainingSessionServiceImpl implements TrainingSessionService {
 
-    private final AbstractRepository<TrainingSession> sessionRepository;
+    private final TrainingSessionRepository sessionRepository;
     private final AbstractRepository<Enrollment> enrollmentRepository;
 
     public TrainingSessionServiceImpl(
-            AbstractRepository<TrainingSession> sessionRepository,
+            TrainingSessionRepository sessionRepository,
             AbstractRepository<Enrollment> enrollmentRepository
     ) {
         if (sessionRepository == null || enrollmentRepository == null) {
@@ -89,6 +90,24 @@ public class TrainingSessionServiceImpl implements TrainingSessionService {
     @Override
     public List<TrainingSession> getAllSessions() {
         return sessionRepository.findAll();
+    }
+
+    @Override
+    public List<TrainingSession> findByWorkoutTypeName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new ValidationException(
+                    "Название тренировки для поиска не может быть пустым"
+            );
+        }
+
+        return sessionRepository.findByWorkoutTypeName(name.strip());
+    }
+
+    @Override
+    public List<TrainingSession> findReadyToComplete() {
+        return sessionRepository.findReadyToComplete(
+                LocalDateTime.now()
+        );
     }
 
     @Override

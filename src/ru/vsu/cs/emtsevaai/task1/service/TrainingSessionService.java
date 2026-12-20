@@ -14,6 +14,10 @@ public interface TrainingSessionService {
 
     List<TrainingSession> getAllSessions();
 
+    List<TrainingSession> findByWorkoutTypeName(String name);
+
+    List<TrainingSession> findReadyToComplete();
+
     void deleteSession(UUID id);
 
     void completeSession(UUID id);

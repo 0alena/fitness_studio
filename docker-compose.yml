@@ -7,10 +7,22 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    environment:
+    environment: &appEnvironment
       DB_URL: jdbc:postgresql://db:5432/fitness_studio
       DB_USERNAME: fitness_user
       DB_PASSWORD: fitness_password
+      JAVA_TOOL_OPTIONS: "-Duser.timezone=Europe/Moscow"
+
+  web:
+    build:
+      context: .
+      target: web
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: *appEnvironment
+    ports:
+      - "127.0.0.1:8080:8080"
 
   db:
     image: postgres:16
