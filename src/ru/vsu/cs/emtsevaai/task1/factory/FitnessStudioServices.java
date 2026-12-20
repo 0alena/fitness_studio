@@ -11,7 +11,9 @@ import ru.vsu.cs.emtsevaai.task1.service.impl.TrainingSessionServiceImpl;
 import ru.vsu.cs.emtsevaai.task1.service.impl.VisitorServiceImpl;
 import ru.vsu.cs.emtsevaai.task1.service.impl.WorkoutTypeServiceImpl;
 
-final class FitnessStudioServices {
+import javax.sql.DataSource;
+
+public final class FitnessStudioServices {
 
     final VisitorService visitorService;
     final TrainerService trainerService;
@@ -42,5 +44,21 @@ final class FitnessStudioServices {
                 repositories.visitorRepository,
                 repositories.sessionRepository
         );
+    }
+
+    public FitnessStudioServices(DataSource dataSource) {
+        this(new FitnessStudioRepositories(dataSource));
+    }
+
+    public TrainingSessionService getSessionService() {
+        return sessionService;
+    }
+
+    public TrainerService getTrainerService() {
+        return trainerService;
+    }
+
+    public WorkoutTypeService getWorkoutTypeService() {
+        return workoutTypeService;
     }
 }

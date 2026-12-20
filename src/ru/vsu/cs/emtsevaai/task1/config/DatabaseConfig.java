@@ -16,6 +16,8 @@ public class DatabaseConfig {
     public static DataSource createDataSource() {
         HikariConfig config = new HikariConfig();
 
+        config.setDriverClassName("org.postgresql.Driver");
+
         config.setJdbcUrl(getEnvironmentVariable("DB_URL", DEFAULT_URL));
         config.setUsername(
                 getEnvironmentVariable("DB_USERNAME", DEFAULT_USERNAME)
